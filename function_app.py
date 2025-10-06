@@ -30,7 +30,7 @@ def process_document(context):
     blobName: str = context.get_input()
 
     first_retry_interval_in_milliseconds = 5000
-    max_number_of_attempts = 3
+    max_number_of_attempts = 1
     retry_options = df.RetryOptions(first_retry_interval_in_milliseconds, max_number_of_attempts)
 
     # Download the PDF from Blob Storage and use Document Intelligence Form Recognizer to analyze its contents.
@@ -66,7 +66,8 @@ def analyze_pdf(blobName):
     return doc
 
 @my_app.activity_trigger(input_name='results')
-@my_app.generic_input_binding(arg_name="response", type="textCompletion", data_type=func.DataType.STRING, prompt="Can you explain what the following text is about? {results}", model = "%CHAT_MODEL_DEPLOYMENT_NAME%")
+@my_app.generic_input_binding(arg_name="response", type="textCompletion", max_tokens="1000", data_type=func.DataType.STRING, prompt="Summarize the following text: {results}", chat_model = "chat")
+#@my_app.text_completion_input(arg_name="response", prompt="Can you explain what the following text? {results}", max_completion_tokens="1000", chat_model="gpt-5-mini")
 def summarize_text(results, response: str):
     logging.info(f"in summarize_text activity")
     response_json = json.loads(response)

@@ -79,9 +79,9 @@ param chatGptDeploymentVersion string = ''
 param chatGptDeploymentCapacity int = 0
 
 var chatGpt = {
-  modelName: !empty(chatGptModelName) ? chatGptModelName : startsWith(openAiHost, 'azure') ? 'gpt-35-turbo' : 'gpt-3.5-turbo'
+  modelName: !empty(chatGptModelName) ? chatGptModelName : startsWith(openAiHost, 'azure') ? 'gpt-4o' : 'gpt-4o'
   deploymentName: !empty(chatGptDeploymentName) ? chatGptDeploymentName : 'chat'
-  deploymentVersion: !empty(chatGptDeploymentVersion) ? chatGptDeploymentVersion : '0613'
+  deploymentVersion: !empty(chatGptDeploymentVersion) ? chatGptDeploymentVersion : '2024-11-20'
   deploymentCapacity: chatGptDeploymentCapacity != 0 ? chatGptDeploymentCapacity : 40
 }
 
@@ -141,7 +141,7 @@ module durableFunction './app/durable-function.bicep' = {
     storageAccountName: storage.outputs.name
     identityId: durableFunctionUserAssignedIdentity.outputs.identityId
     identityClientId: durableFunctionUserAssignedIdentity.outputs.identityClientId
-    azureOpenaiChatgptDeployment: chatGptDeploymentName
+    azureOpenaiChatgptDeployment: chatGpt.deploymentName
     azureOpenaiService: openAi.outputs.name
     documentIntelligenceEndpoint: documentIntelligence.outputs.endpoint
     appSettings: {

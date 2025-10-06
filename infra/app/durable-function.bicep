@@ -28,6 +28,7 @@ module durableFunction '../core/host/functions.bicep' = {
     tags: union(tags, { 'azd-service-name': serviceName })
     identityType: 'UserAssigned'
     identityId: identityId
+    identityClientId: identityClientId
     appSettings: union(appSettings,
       {
         AzureWebJobsStorage__clientId : identityClientId

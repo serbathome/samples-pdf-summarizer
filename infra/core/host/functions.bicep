@@ -15,6 +15,8 @@ param virtualNetworkSubnetId string = ''
 param identityType string
 @description('User assigned identity name')
 param identityId string
+@description('User assigned identity client ID')
+param identityClientId string = ''
 
 // Runtime Properties
 @allowed([
@@ -69,7 +71,10 @@ module functions 'appservice.bicep' = {
         FUNCTIONS_EXTENSION_VERSION: extensionVersion
         FUNCTIONS_WORKER_RUNTIME: runtimeName
         AZURE_OPENAI_ENDPOINT: 'https://${azureOpenaiService}.openai.azure.com/'
+        AZURE_OPENAI_API_VERSION: '2024-08-01-preview'
+        AZURE_OPENAI_API_KEY: '' // This will use managed identity authentication
         CHAT_MODEL_DEPLOYMENT_NAME: azureOpenaiChatgptDeployment
+        AZURE_CLIENT_ID: identityClientId
         COGNITIVE_SERVICES_ENDPOINT: documentIntelligenceEndpoint 
       })
     clientAffinityEnabled: clientAffinityEnabled
